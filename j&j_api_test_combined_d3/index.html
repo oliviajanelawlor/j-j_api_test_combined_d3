@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>J&J API testing</title>
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <script src="https://cdn.flourish.rocks/flourish-live-v5.min.js"></script>
+</head>
+<body>
+    
+    <div id="chart"></div>
+
+    <script>
+        // CSV data embedded directly
+        const csvData = `Sector,Year,Revenue,People
+Information Technology Services,2000,800,"2,800"
+Information Technology Services,2001,600,"2,400"
+Information Technology Services,2002,900,"3,000"
+Information Technology Services,2003,1,"3,500"
+Information Technology Services,2004,1.2,"3,800"
+Information Technology Services,2005,1.5,"4,200"
+Information Technology Services,2006,1.4,"4,000"
+Information Technology Services,2007,1.6,"4,800"
+Information Technology Services,2008,1.9,"5,000"
+Information Technology Services,2009,1.5,"4,500"
+Information Technology Services,2010,1.8,"4,900"
+Information Technology Services,2011,2,"5,200"
+Information Technology Services,2012,2.1,"5,500"
+Information Technology Services,2013,2.5,"6,000"
+Information Technology Services,2014,3,"6,500"
+Information Technology Services,2015,3.2,"7,200"
+Information Technology Services,2016,2.9,"6,800"
+Information Technology Services,2017,3,"7,000"
+Information Technology Services,2018,3.5,"7,600"
+Information Technology Services,2019,4,"8,300"
+Information Technology Services,2020,3.8,"7,700"
+Information Technology Services,2021,4.2,"8,200"
+Information Technology Services,2022,4.5,"8,700"
+Information Technology Services,2023,5,"9,200"
+Information Technology Services,2024,5.5,"9,800"
+Information Technology Services,2025,5.8,"10,200"
+Medical Technologies Revenue,2000,1.9,"9,300"
+Medical Technologies Revenue,2001,1.7,"8,500"
+Medical Technologies Revenue,2002,2,"9,200"
+Medical Technologies Revenue,2003,2.2,"9,700"
+Medical Technologies Revenue,2004,2.5,"10,200"
+Medical Technologies Revenue,2005,2.8,"10,600"
+Medical Technologies Revenue,2006,3,"11,000"
+Medical Technologies Revenue,2007,3.1,"11,200"
+Medical Technologies Revenue,2008,2.9,"10,800"
+Medical Technologies Revenue,2009,3.1,"11,200"
+Medical Technologies Revenue,2010,3.5,"11,500"
+Medical Technologies Revenue,2011,3.8,"12,000"
+Medical Technologies Revenue,2012,4,"12,500"
+Medical Technologies Revenue,2013,4.2,"12,800"
+Medical Technologies Revenue,2014,4.5,"13,200"
+Medical Technologies Revenue,2015,4.8,"13,500"
+Medical Technologies Revenue,2016,5,"14,000"
+Medical Technologies Revenue,2017,5.5,"14,500"
+Medical Technologies Revenue,2018,5.8,"15,000"
+Medical Technologies Revenue,2019,6,"15,300"
+Medical Technologies Revenue,2020,6.5,"15,600"
+Medical Technologies Revenue,2021,7,"16,000"
+Medical Technologies Revenue,2022,7.5,"16,500"
+Medical Technologies Revenue,2023,8,"17,000"
+Medical Technologies Revenue,2024,8.5,"17,500"
+Medical Technologies Revenue,2025,9,"18,000"
+Enterprise Revenue,2000,700,"1,800"
+Enterprise Revenue,2001,650,"1,600"
+Enterprise Revenue,2002,720,"2,000"
+Enterprise Revenue,2003,800,"2,200"
+Enterprise Revenue,2004,900,"2,400"
+Enterprise Revenue,2005,1,"2,600"
+Enterprise Revenue,2006,1.1,"2,800"
+Enterprise Revenue,2007,1.3,"3,000"
+Enterprise Revenue,2008,1.2,"2,900"
+Enterprise Revenue,2009,1.5,"3,200"
+Enterprise Revenue,2010,1.7,"3,500"
+Enterprise Revenue,2011,1.8,"3,700"
+Enterprise Revenue,2012,1.6,"3,400"
+Enterprise Revenue,2013,1.9,"3,900"
+Enterprise Revenue,2014,2,"4,000"
+Enterprise Revenue,2015,2.3,"4,200"
+Enterprise Revenue,2016,2.5,"4,500"
+Enterprise Revenue,2017,2.7,"4,700"
+Enterprise Revenue,2018,3,"5,000"
+Enterprise Revenue,2019,3.3,"5,300"
+Enterprise Revenue,2020,3.8,"5,600"
+Enterprise Revenue,2021,4,"6,000"
+Enterprise Revenue,2022,4.5,"6,300"
+Enterprise Revenue,2023,5,"6,700"
+Enterprise Revenue,2024,5.5,"7,000"
+Enterprise Revenue,2025,6,"7,500"`;
+
+        // Use D3's csvParse to parse the embedded CSV string
+        const data = d3.csvParse(csvData);
+        
+        // D3 automatically handles quoted values and converts types
+        // We can add custom type conversion if needed
+        const processedData = data.map(d => ({
+            ...d,
+            // Convert numeric fields - D3 keeps them as strings by default
+            Year: d.Year,
+            Revenue: +d.Revenue.replace(/,/g, '') || 0,
+            People: +d.People.replace(/,/g, '') || 0,
+            Sector: d.Sector
+        }));
+
+        // Debug: Log the first few rows to see the parsed data
+        console.log("Parsed data sample:", processedData.slice(0, 3));
+
+        var my_visualisation = new Flourish.Live({
+            container: "#chart",
+            api_key: "ADD_API_KEY",
+            base_visualisation_id: "24393810",
+            base_visualisation_data_format: "object",
+            data: {
+                data: processedData
+            },
+            bindings: {
+                data: {
+                    x: "People",
+                    y: "Revenue",
+                    color: "Sector",
+                    size: "People",
+                    slider: "Year",
+                    // name: ["Sector"]
+                },
+            },
+            metadata: {
+                data: {
+                    "Year": {
+                        type_id: "datetime$%Y",
+                        type: "datetime",
+                        output_format_id: "datetime$%Y"
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
